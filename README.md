@@ -367,9 +367,13 @@ Extract categorized skills from text.
   "technical": ["python", "sql", "machine learning"],
   "tools": ["git", "docker", "aws"],
   "soft_skills": ["communication", "teamwork"],
-  "other_phrases": ["data analysis", "project management"]
+  "credentials": ["CPA", "PMP"],
+  "primary": ["python", "git", "communication", "CPA"],
+  "secondary": ["data analysis", "project management"]
 }
 ```
+
+`POST /extract_skills_enhanced` responses also include `nlp_tags` with the same four buckets (`technical`, `tools`, `soft_skills`, `credentials`).
 
 ---
 
@@ -493,6 +497,11 @@ TECHNICAL = [
 TOOLS = [
     # Add your tools here
     "your_new_tool",
+]
+
+CREDENTIALS = [
+    # Licenses, degrees, registrations (regulated professions)
+    "your_new_credential",
 ]
 ```
 

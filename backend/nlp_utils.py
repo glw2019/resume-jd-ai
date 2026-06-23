@@ -2,6 +2,7 @@
 from sentence_transformers import SentenceTransformer, util
 import spacy
 import re
+from backend.skills import normalize_skill_name
 
 # Load model once
 embedder = SentenceTransformer("all-MiniLM-L6-v2")
@@ -36,3 +37,20 @@ def get_missing_skills(resume_text: str, jd_text: str):
     resume_skills = set(extract_skills(resume_text))
     jd_skills = set(extract_skills(jd_text))
     return list(jd_skills - resume_skills)
+
+
+def enrich_secondary_skills(text: str, primary_skills: list):
+    """
+    用 NLP 补充 Secondary 技能
+    - 提取名词短语
+    - 排除已在 Primary 中的技能
+    """
+    doc = nlp(text)
+    phrases = set()
+    for nc in doc.noun_chunks:
+        candidate = nc.text.strip().lower()
+        if 2 <= len(candidate.split()) <= 4 and len(candidate) < 40:
+            phrases.add(candidate)
+    # 排除 Primary
+    secondary = [p for p in phrases if normalize_skill_name(p) not in map(normalize_skill_name, primary_skills)]
+    return secondary
